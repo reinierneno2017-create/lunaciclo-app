@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>🌙 LunaCiclo+ | Control menstrual personalizado</title>
+    <title>🌙 LunaCiclo+ | Control menstrual avanzado</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
     <style>
         * {
@@ -50,7 +50,6 @@
             z-index: 1;
         }
 
-        /* Tarjetas con efecto vidrio */
         .card {
             background: rgba(255, 248, 245, 0.96);
             backdrop-filter: blur(2px);
@@ -67,7 +66,7 @@
             box-shadow: 0 25px 45px rgba(156, 39, 80, 0.25);
         }
 
-        /* Pantalla de bienvenida / registro de nombre */
+        /* Pantalla de bienvenida */
         .welcome-screen {
             min-height: 70vh;
             display: flex;
@@ -89,7 +88,7 @@
             margin: 20px 0;
         }
 
-        /* Nombre de usuario destacado */
+        /* Nombre de usuario */
         .user-greeting {
             background: linear-gradient(135deg, #e91e63, #ad1457);
             border-radius: 60px;
@@ -105,12 +104,6 @@
             font-family: 'Playfair Display', serif;
             font-weight: 600;
             letter-spacing: -0.3px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-        }
-        .user-greeting p {
-            color: #ffe0e8;
-            font-size: 0.85rem;
-            margin-top: 6px;
         }
 
         .lock-screen {
@@ -157,7 +150,6 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            letter-spacing: -0.5px;
         }
 
         h2 {
@@ -238,12 +230,6 @@
             font-size: 0.9rem;
         }
 
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: #e91e63;
-            box-shadow: 0 0 0 3px rgba(233,30,99,0.2);
-        }
-
         button {
             background: linear-gradient(135deg, #e91e63, #c2185b);
             border: none;
@@ -258,11 +244,6 @@
             margin-top: 12px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             font-family: 'Inter', sans-serif;
-        }
-
-        button:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
         .grid-2 {
@@ -336,60 +317,91 @@
             margin: 16px 0;
         }
 
-        /* FOOTER PROFESIONAL - tipografía elegante */
-        .professional-footer {
-            margin-top: 40px;
-            padding: 30px 25px;
+        /* BOTÓN DE DONACIÓN DISCRETO - SUAVE, NO LLAMA LA ATENCIÓN */
+        .donation-section {
+            margin: 20px 0 15px 0;
             text-align: center;
-            background: linear-gradient(135deg, rgba(173,20,87,0.1), rgba(194,24,91,0.06));
+        }
+        .donation-message {
+            font-size: 0.7rem;
+            color: #b28aa0;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .donate-btn-subtle {
+            background: rgba(233,30,99,0.1);
+            box-shadow: none;
+            color: #b56576;
+            font-weight: 500;
+            font-size: 0.75rem;
+            padding: 8px 16px;
+            width: auto;
+            display: inline-block;
+            margin-top: 0;
+            border: 1px solid rgba(233,30,99,0.2);
+            transition: all 0.2s;
+        }
+        .donate-btn-subtle:hover {
+            background: rgba(233,30,99,0.2);
+            transform: translateY(-1px);
+        }
+        .donation-card-info {
+            display: none;
+            background: #fff5f8;
+            border-radius: 32px;
+            padding: 16px;
+            margin-top: 12px;
+            font-size: 0.8rem;
+            text-align: center;
+            border: 1px dashed #f3a0c0;
+        }
+        .donation-card-info.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+        .bank-number {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ad1457;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 8px 0;
+            letter-spacing: 1px;
+        }
+
+        /* Footer profesional */
+        .professional-footer {
+            margin-top: 30px;
+            padding: 25px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(173,20,87,0.08), rgba(194,24,91,0.05));
             border-radius: 48px;
             backdrop-filter: blur(4px);
-            border-top: 1px solid rgba(233,30,99,0.25);
-            border-bottom: 1px solid rgba(233,30,99,0.2);
+            border-top: 1px solid rgba(233,30,99,0.2);
             font-family: 'Playfair Display', 'Inter', serif;
         }
-
         .professional-footer .footer-name {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             color: #8b1a4f;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-            font-family: 'Playfair Display', serif;
+            margin-bottom: 6px;
         }
-
         .professional-footer .footer-title {
-            font-size: 0.75rem;
-            color: #a55a7a;
-            margin-bottom: 12px;
-            letter-spacing: 0.3px;
-            font-style: normal;
-            font-weight: 400;
-        }
-
-        .professional-footer .copyright {
             font-size: 0.7rem;
+            color: #a55a7a;
+            margin-bottom: 10px;
+        }
+        .professional-footer .copyright {
+            font-size: 0.65rem;
             color: #a56b85;
             border-top: 1px solid rgba(233,30,99,0.2);
-            padding-top: 14px;
-            margin-top: 8px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 400;
-        }
-
-        .professional-footer .rights {
-            font-size: 0.65rem;
-            color: #b28aa0;
+            padding-top: 12px;
             margin-top: 6px;
-            font-style: italic;
-            font-family: 'Inter', sans-serif;
         }
-
-        .temp-input {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
+        .temp-input { display: flex; gap: 12px; align-items: center; }
         .temp-input input { flex: 2; margin-top: 0; }
         .temp-input button { flex: 1; margin-top: 0; }
         .symptom-card { background: #fff5f8; border-radius: 28px; padding: 12px; margin: 8px 0; }
@@ -407,39 +419,25 @@
 
 <script>
     // --------------------------------------------------------------
-    // LUNA CICLO+ v2.0 - Sistema multi-usuario con nombre personalizado
-    // Datos guardados por usuario (cada nombre tiene su propio localStorage)
-    // Para multi-usuario REAL online: ver explicación al final
+    // LUNA CICLO+ v2.0 - Sistema completo con botón de donación discreto
+    // "Esta aplicación es de uso gratuito al igual que su comercialización"
     // Desarrollado por Dra. Elizabeth Rodríguez Barea - 2026
     // --------------------------------------------------------------
     
-    // Clave base para almacenamiento por usuario
     const APP_PREFIX = "lunacilo_";
-    
-    // Estado global
     let currentUser = null;
     let userData = {
-        lastPeriod: null,
-        cycleLen: 28,
-        periodLen: 5,
-        periodHistory: [],
-        symptomsLog: {},
-        temps: {},
-        tryingPregnancy: false,
-        pinEnabled: false,
-        pinCode: ""
+        lastPeriod: null, cycleLen: 28, periodLen: 5, periodHistory: [],
+        symptomsLog: {}, temps: {}, tryingPregnancy: false, pinEnabled: false, pinCode: ""
     };
-    
-    let isUnlocked = true; // para PIN
+    let isUnlocked = true;
     let tempPinInput = "";
     let activeTab = "resumen";
     
-    // helpers
     function todayStr() { return new Date().toISOString().split('T')[0]; }
     function dateFromStr(s) { let d = new Date(s); d.setHours(0,0,0,0); return d; }
     function formatDate(d) { return d.toLocaleDateString('es-ES', { day:'numeric', month:'short' }); }
     
-    // Cargar datos del usuario actual
     function loadUserData(username) {
         const storageKey = APP_PREFIX + username;
         const saved = localStorage.getItem(storageKey);
@@ -456,454 +454,179 @@
                 userData.pinEnabled = parsed.pinEnabled || false;
                 userData.pinCode = parsed.pinCode || "";
             } catch(e) { initNewUser(); }
-        } else {
-            initNewUser();
-        }
-        if(!userData.lastPeriod){
-            let def = new Date();
-            def.setDate(def.getDate() - 8);
-            userData.lastPeriod = def;
-        }
-        if(userData.periodHistory.length === 0 && userData.lastPeriod){
-            addPeriodToHistory(userData.lastPeriod);
-        }
+        } else { initNewUser(); }
+        if(!userData.lastPeriod){ let d = new Date(); d.setDate(d.getDate()-8); userData.lastPeriod = d; }
+        if(userData.periodHistory.length === 0 && userData.lastPeriod) addPeriodToHistory(userData.lastPeriod);
         saveUserData();
     }
     
     function initNewUser(){
-        userData = {
-            lastPeriod: (() => { let d = new Date(); d.setDate(d.getDate()-8); return d; })(),
-            cycleLen: 28,
-            periodLen: 5,
-            periodHistory: [],
-            symptomsLog: {},
-            temps: {},
-            tryingPregnancy: false,
-            pinEnabled: false,
-            pinCode: ""
-        };
+        let d = new Date(); d.setDate(d.getDate()-8);
+        userData = { lastPeriod: d, cycleLen: 28, periodLen: 5, periodHistory: [], symptomsLog: {}, temps: {}, tryingPregnancy: false, pinEnabled: false, pinCode: "" };
     }
     
     function saveUserData(){
         if(!currentUser) return;
-        const storageKey = APP_PREFIX + currentUser;
         const toSave = {
             lastPeriod: userData.lastPeriod ? userData.lastPeriod.toISOString() : null,
-            cycleLen: userData.cycleLen,
-            periodLen: userData.periodLen,
-            periodHistory: userData.periodHistory,
-            symptomsLog: userData.symptomsLog,
-            temps: userData.temps,
-            tryingPregnancy: userData.tryingPregnancy,
-            pinEnabled: userData.pinEnabled,
-            pinCode: userData.pinCode
+            cycleLen: userData.cycleLen, periodLen: userData.periodLen, periodHistory: userData.periodHistory,
+            symptomsLog: userData.symptomsLog, temps: userData.temps, tryingPregnancy: userData.tryingPregnancy,
+            pinEnabled: userData.pinEnabled, pinCode: userData.pinCode
         };
-        localStorage.setItem(storageKey, JSON.stringify(toSave));
+        localStorage.setItem(APP_PREFIX + currentUser, JSON.stringify(toSave));
     }
     
     function addPeriodToHistory(dateObj){
         const str = dateObj.toISOString().split('T')[0];
-        if(!userData.periodHistory.includes(str)){
-            userData.periodHistory.push(str);
-            userData.periodHistory.sort();
-        }
+        if(!userData.periodHistory.includes(str)){ userData.periodHistory.push(str); userData.periodHistory.sort(); }
     }
     
-    // Funciones de PIN
-    function enablePin(pin){
-        if(pin && pin.length >= 3 && pin.length <= 6){
-            userData.pinCode = pin;
-            userData.pinEnabled = true;
-            isUnlocked = true;
-            saveUserData();
-            render();
-            return true;
-        }
-        return false;
-    }
-    function disablePin(){
-        userData.pinEnabled = false;
-        userData.pinCode = "";
-        isUnlocked = true;
-        saveUserData();
-        render();
-    }
-    function verifyPin(input){
-        if(input === userData.pinCode){
-            isUnlocked = true;
-            tempPinInput = "";
-            render();
-            return true;
-        }
-        tempPinInput = "";
-        render();
-        alert("PIN incorrecto. Intenta nuevamente.");
-        return false;
-    }
-    function logout(){
-        isUnlocked = false;
-        tempPinInput = "";
-        render();
-    }
+    function enablePin(pin){ if(pin && pin.length>=3 && pin.length<=6){ userData.pinCode=pin; userData.pinEnabled=true; isUnlocked=true; saveUserData(); render(); return true; } return false; }
+    function disablePin(){ userData.pinEnabled=false; userData.pinCode=""; isUnlocked=true; saveUserData(); render(); }
+    function verifyPin(input){ if(input===userData.pinCode){ isUnlocked=true; tempPinInput=""; render(); return true; } tempPinInput=""; render(); alert("PIN incorrecto"); return false; }
+    function logout(){ isUnlocked=false; tempPinInput=""; render(); }
     
-    // Cálculos del ciclo
-    function getNextPeriod(){
-        if(!userData.lastPeriod) return null;
-        let next = new Date(userData.lastPeriod);
-        next.setDate(next.getDate() + userData.cycleLen);
-        return next;
-    }
-    function getOvulation(){
-        if(!userData.lastPeriod) return null;
-        let ovu = new Date(userData.lastPeriod);
-        ovu.setDate(ovu.getDate() + (userData.cycleLen - 14));
-        return ovu;
-    }
-    function getFertileRange(){
-        let ovu = getOvulation();
-        if(!ovu) return {start:null, end:null};
-        let start = new Date(ovu); start.setDate(ovu.getDate()-5);
-        let end = new Date(ovu); end.setDate(ovu.getDate()+1);
-        return {start, end};
-    }
-    function daysUntilNext(){
-        let next = getNextPeriod();
-        if(!next) return null;
-        let today = new Date(); today.setHours(0,0,0,0);
-        return Math.ceil((next - today)/(1000*3600*24));
-    }
-    function daysSinceLast(){
-        if(!userData.lastPeriod) return null;
-        let today = new Date(); today.setHours(0,0,0,0);
-        return Math.ceil((today - userData.lastPeriod)/(1000*3600*24));
-    }
+    function getNextPeriod(){ if(!userData.lastPeriod) return null; let n=new Date(userData.lastPeriod); n.setDate(n.getDate()+userData.cycleLen); return n; }
+    function getOvulation(){ if(!userData.lastPeriod) return null; let o=new Date(userData.lastPeriod); o.setDate(o.getDate()+(userData.cycleLen-14)); return o; }
+    function getFertileRange(){ let ov=getOvulation(); if(!ov) return {start:null,end:null}; let s=new Date(ov); s.setDate(ov.getDate()-5); let e=new Date(ov); e.setDate(ov.getDate()+1); return {start:s,end:e}; }
+    function daysUntilNext(){ let n=getNextPeriod(); if(!n) return null; let t=new Date(); t.setHours(0,0,0,0); return Math.ceil((n-t)/(86400000)); }
+    function daysSinceLast(){ if(!userData.lastPeriod) return null; let t=new Date(); t.setHours(0,0,0,0); return Math.ceil((t-userData.lastPeriod)/(86400000)); }
     function getCyclePhase(){
-        let days = daysSinceLast();
-        if(days === null) return "Sin datos";
-        if(days <= userData.periodLen) return "🩸 Menstruación";
-        let ovuDay = userData.cycleLen - 14;
-        let fertileStart = ovuDay-5, fertileEnd = ovuDay+1;
-        if(days >= fertileStart && days <= fertileEnd) return "🌸 Fertilidad alta";
-        if(days > fertileEnd && days < userData.cycleLen-3) return "🌙 Fase lútea";
+        let d=daysSinceLast(); if(d===null) return "Sin datos";
+        if(d<=userData.periodLen) return "🩸 Menstruación";
+        let ovuDay=userData.cycleLen-14, fs=ovuDay-5, fe=ovuDay+1;
+        if(d>=fs && d<=fe) return "🌸 Fertilidad alta";
+        if(d>fe && d<userData.cycleLen-3) return "🌙 Fase lútea";
         return "🌱 Fase folicular";
     }
     function getPhaseAdvice(){
-        let phase = getCyclePhase();
-        if(phase.includes("Menstruación")) return "🧘‍♀️ Descansa, come hierro, aplica calor local.";
-        if(phase.includes("Fertilidad")) return "💪 Si buscas embarazo: relaciones cada 2 días. Ejercicio moderado.";
-        if(phase.includes("Fase lútea")) return "🍫 Reduce sal, magnesio para el ánimo.";
+        let p=getCyclePhase();
+        if(p.includes("Menstruación")) return "🧘‍♀️ Descansa, come hierro, aplica calor local.";
+        if(p.includes("Fertilidad")) return "💪 Si buscas embarazo: relaciones cada 2 días. Ejercicio moderado.";
+        if(p.includes("Fase lútea")) return "🍫 Reduce sal, magnesio para el ánimo.";
         return "🥗 Alimentos ricos en vitamina B, frutos secos.";
     }
-    function pmsPrediction(){
-        let days = daysUntilNext();
-        if(days !== null && days <= 5 && days >= 0) return "⚠️ Posible síndrome premenstrual en los próximos días.";
-        return "Sin síntomas premenstruales cercanos.";
-    }
+    function pmsPrediction(){ let d=daysUntilNext(); return (d!==null && d<=5 && d>=0) ? "⚠️ Posible síndrome premenstrual en los próximos días." : "Sin síntomas premenstruales cercanos."; }
     function getCycleHistoryLengths(){
-        let dates = userData.periodHistory.map(d => dateFromStr(d)).sort((a,b)=>a-b);
-        let lengths = [];
-        for(let i=1; i<dates.length; i++){
-            let diff = (dates[i] - dates[i-1])/(1000*3600*24);
-            if(diff>=20 && diff<=45) lengths.push(diff);
-        }
-        return lengths.slice(-6);
+        let dates=userData.periodHistory.map(d=>dateFromStr(d)).sort((a,b)=>a-b), lens=[];
+        for(let i=1;i<dates.length;i++){ let diff=(dates[i]-dates[i-1])/86400000; if(diff>=20 && diff<=45) lens.push(diff); }
+        return lens.slice(-6);
     }
     function renderCalendar(){
         if(!userData.lastPeriod) return "";
-        let today = new Date();
-        let fertile = getFertileRange();
-        let html = `<div style="margin:16px 0;"><strong>📅 ${today.toLocaleString('es-ES', {month:'long', year:'numeric'})}</strong><div style="display:flex; flex-wrap:wrap; justify-content:center;">`;
-        for(let d=1; d<=new Date(today.getFullYear(), today.getMonth()+1, 0).getDate(); d++){
-            let curDate = new Date(today.getFullYear(), today.getMonth(), d);
-            let curStr = curDate.toISOString().split('T')[0];
-            let classes = [];
-            if(userData.lastPeriod && curStr === userData.lastPeriod.toISOString().split('T')[0]) classes.push("period-highlight");
-            if(fertile.start && fertile.end && curDate >= fertile.start && curDate <= fertile.end) classes.push("fertile-highlight");
-            html += `<span class="calendar-day ${classes.join(' ')}">${d}</span>`;
+        let today=new Date(), fertile=getFertileRange(), html=`<div style="margin:16px 0;"><strong>📅 ${today.toLocaleString('es-ES',{month:'long',year:'numeric'})}</strong><div style="display:flex;flex-wrap:wrap;justify-content:center;">`;
+        for(let d=1; d<=new Date(today.getFullYear(),today.getMonth()+1,0).getDate(); d++){
+            let cur=new Date(today.getFullYear(),today.getMonth(),d), curStr=cur.toISOString().split('T')[0], classes=[];
+            if(userData.lastPeriod && curStr===userData.lastPeriod.toISOString().split('T')[0]) classes.push("period-highlight");
+            if(fertile.start && fertile.end && cur>=fertile.start && cur<=fertile.end) classes.push("fertile-highlight");
+            html+=`<span class="calendar-day ${classes.join(' ')}">${d}</span>`;
         }
-        html += `</div></div><p style="font-size:0.7rem; text-align:center;">🩸 rojo = inicio período | 🟠 naranja = días fértiles</p>`;
-        return html;
+        return html+`</div></div><p style="font-size:0.7rem;text-align:center;">🩸 rojo=inicio período | 🟠 naranja=fértil</p>`;
     }
-    function getTodaySymptoms(){
-        let today = todayStr();
-        if(!userData.symptomsLog[today]) userData.symptomsLog[today] = { pain: 0, mood: "normal", flow: "ninguno", sleep: 7, notes: "" };
-        return userData.symptomsLog[today];
-    }
-    function saveSymptomFromUI(){
-        let today = todayStr();
-        if(!userData.symptomsLog[today]) userData.symptomsLog[today] = { pain:0, mood:"normal", flow:"ninguno", sleep:7, notes:"" };
-        userData.symptomsLog[today].pain = parseInt(document.getElementById('painRange')?.value || 0);
-        userData.symptomsLog[today].mood = document.getElementById('moodSelect')?.value;
-        userData.symptomsLog[today].flow = document.getElementById('flowSelect')?.value;
-        userData.symptomsLog[today].sleep = parseFloat(document.getElementById('sleepInput')?.value);
-        userData.symptomsLog[today].notes = document.getElementById('notesInput')?.value;
-        saveUserData();
-        render();
-    }
-    function setTemp(value){
-        let today = todayStr();
-        userData.temps[today] = parseFloat(value);
-        saveUserData();
-        render();
-    }
+    function getTodaySymptoms(){ let t=todayStr(); if(!userData.symptomsLog[t]) userData.symptomsLog[t]={pain:0,mood:"normal",flow:"ninguno",sleep:7,notes:""}; return userData.symptomsLog[t]; }
+    function saveSymptomFromUI(){ let t=todayStr(); if(!userData.symptomsLog[t]) userData.symptomsLog[t]={}; userData.symptomsLog[t].pain=parseInt(document.getElementById('painRange')?.value||0); userData.symptomsLog[t].mood=document.getElementById('moodSelect')?.value; userData.symptomsLog[t].flow=document.getElementById('flowSelect')?.value; userData.symptomsLog[t].sleep=parseFloat(document.getElementById('sleepInput')?.value); userData.symptomsLog[t].notes=document.getElementById('notesInput')?.value; saveUserData(); render(); }
+    function setTemp(v){ let t=todayStr(); userData.temps[t]=parseFloat(v); saveUserData(); render(); }
     function drawTempChart(){
-        const canvas = document.getElementById('tempChart');
-        if(!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const tempsSorted = Object.entries(userData.temps).slice(-10).map(([date,val])=>val);
-        if(tempsSorted.length===0){
-            ctx.clearRect(0,0,400,150);
-            ctx.fillStyle = "#c96f8e";
-            ctx.font = "12px sans-serif";
-            ctx.fillText("Registra temperaturas para ver gráfico", 100, 75);
-            return;
-        }
-        canvas.width = 400; canvas.height = 150;
-        ctx.clearRect(0,0,400,150);
-        ctx.beginPath();
-        let step = 400/(tempsSorted.length-1 || 1);
-        let maxT = Math.max(...tempsSorted,36.8);
-        let minT = Math.min(...tempsSorted,36.0);
-        for(let i=0;i<tempsSorted.length;i++){
-            let x = i*step;
-            let y = 130 - ((tempsSorted[i]-minT)/(maxT-minT))*100;
-            if(i===0) ctx.moveTo(x,y);
-            else ctx.lineTo(x,y);
-            ctx.fillStyle="#e91e63";
-            ctx.beginPath();
-            ctx.arc(x,y,5,0,2*Math.PI);
-            ctx.fill();
-            ctx.fillStyle="#ad1457";
-            ctx.font = "bold 10px";
-            ctx.fillText(tempsSorted[i]+"°", x-8, y-6);
-        }
-        ctx.strokeStyle="#c2185b";
-        ctx.lineWidth=2.5;
-        ctx.stroke();
+        let c=document.getElementById('tempChart'); if(!c) return;
+        let ctx=c.getContext('2d'), tempsSorted=Object.entries(userData.temps).slice(-10).map(([_,v])=>v);
+        if(tempsSorted.length===0){ ctx.clearRect(0,0,400,150); ctx.fillStyle="#c96f8e"; ctx.font="12px"; ctx.fillText("Registra temperaturas",100,75); return; }
+        c.width=400; c.height=150; ctx.clearRect(0,0,400,150); ctx.beginPath();
+        let step=400/(tempsSorted.length-1||1), maxT=Math.max(...tempsSorted,36.8), minT=Math.min(...tempsSorted,36.0);
+        for(let i=0;i<tempsSorted.length;i++){ let x=i*step, y=130-((tempsSorted[i]-minT)/(maxT-minT))*100; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); ctx.fillStyle="#e91e63"; ctx.beginPath(); ctx.arc(x,y,5,0,2*Math.PI); ctx.fill(); ctx.fillStyle="#ad1457"; ctx.fillText(tempsSorted[i]+"°",x-8,y-6); }
+        ctx.strokeStyle="#c2185b"; ctx.lineWidth=2.5; ctx.stroke();
     }
     function renderRecentSymptoms(){
-        let entries = Object.entries(userData.symptomsLog).slice(-5).reverse();
-        if(entries.length===0) return "<p style='color:#b58a9c;'>Sin registros previos</p>";
-        return entries.map(([date, sym]) => `<div class="symptom-card"><strong>📅 ${date}</strong> | Dolor: ${sym.pain}/5 | 😊 ${sym.mood} | 💧 ${sym.flow} | 😴 ${sym.sleep}h</div>`).join('');
+        let e=Object.entries(userData.symptomsLog).slice(-5).reverse();
+        if(e.length===0) return "<p>Sin registros</p>";
+        return e.map(([d,s])=>`<div class="symptom-card"><strong>📅 ${d}</strong> | Dolor: ${s.pain}/5 | 😊 ${s.mood} | 💧 ${s.flow} | 😴 ${s.sleep}h</div>`).join('');
     }
+    function setActiveTab(t){ activeTab=t; render(); }
     
-    function setActiveTab(tabId){ activeTab = tabId; render(); }
-    
-    // Pantalla de bienvenida para ingresar nombre
     function renderWelcome(){
-        const app = document.getElementById('app');
-        app.innerHTML = `
-            <div class="welcome-screen">
-                <div class="welcome-card">
-                    <h1>🌙 LunaCiclo+</h1>
-                    <p style="color:#b82b64; margin:10px 0;">Bienvenida a tu compañera de salud menstrual</p>
-                    <input type="text" id="userNameInput" placeholder="Escribe tu nombre" maxlength="30" autocomplete="off">
-                    <button id="startBtn">🌸 Comenzar mi ciclo 🌸</button>
-                </div>
-            </div>
-            <div class="professional-footer" style="margin-top:20px;">
-                <div class="footer-name">Desarrollado por Dra. Elizabeth Rodríguez Barea</div>
-                <div class="footer-title">Ginecología y Obstetricia | Salud de la Mujer</div>
-                <div class="copyright">© 2026 - Todos los derechos reservados</div>
-                <div class="rights">Queda prohibida la reproducción total o parcial sin autorización expresa.</div>
-            </div>
+        document.getElementById('app').innerHTML = `
+            <div class="welcome-screen"><div class="welcome-card">
+                <h1>🌙 LunaCiclo+</h1><p style="color:#b82b64;">Bienvenida a tu compañera de salud menstrual</p>
+                <input type="text" id="userNameInput" placeholder="Escribe tu nombre" maxlength="30">
+                <button id="startBtn">🌸 Comenzar mi ciclo 🌸</button>
+            </div></div>
+            <div class="professional-footer"><div class="footer-name">Desarrollado por Dra. Elizabeth Rodríguez Barea</div><div class="footer-title">Ginecología y Obstetricia | Salud de la Mujer</div><div class="copyright">© 2026 - Todos los derechos reservados</div></div>
         `;
-        document.getElementById('startBtn')?.addEventListener('click', () => {
-            let name = document.getElementById('userNameInput')?.value.trim();
-            if(name && name.length > 0){
-                currentUser = name;
-                loadUserData(currentUser);
-                render();
-            } else {
-                alert("Por favor ingresa tu nombre");
-            }
-        });
-    }
-    
-    // Render principal con bloqueo PIN
-    function render(){
-        if(!currentUser){
-            renderWelcome();
-            return;
-        }
-        
-        if(userData.pinEnabled && !isUnlocked){
-            renderPinLock();
-            return;
-        }
-        
-        renderMainApp();
+        document.getElementById('startBtn')?.addEventListener('click',()=>{ let n=document.getElementById('userNameInput')?.value.trim(); if(n){ currentUser=n; loadUserData(currentUser); render(); } else alert("Ingresa tu nombre"); });
     }
     
     function renderPinLock(){
-        const app = document.getElementById('app');
-        app.innerHTML = `
-            <div class="lock-screen">
-                <div class="pin-pad">
-                    <h1>🔒 LunaCiclo+</h1>
-                    <p style="color:#b82b64;">Hola ${currentUser}, ingresa tu PIN</p>
-                    <div class="pin-display">${'•'.repeat(tempPinInput.length)}</div>
-                    <div class="pin-buttons" id="pinButtons">
-                        ${[1,2,3,4,5,6,7,8,9,0].map(n => `<button class="pin-btn" data-num="${n}">${n}</button>`).join('')}
-                        <button class="pin-btn" id="pinClearBtn">⌫</button>
-                        <button class="pin-btn" id="pinEnterBtn">✓</button>
-                    </div>
-                    <button id="logoutOptionBtn" style="background:#b56576;">¿Olvidaste tu PIN? Restablecer</button>
-                </div>
-            </div>
-            <div class="professional-footer" style="margin-top:20px;">
-                <div class="footer-name">Desarrollado por Dra. Elizabeth Rodríguez Barea</div>
-                <div class="footer-title">Ginecología y Obstetricia | Salud de la Mujer</div>
-                <div class="copyright">© 2026 - Todos los derechos reservados</div>
-                <div class="rights">Queda prohibida la reproducción total o parcial sin autorización expresa.</div>
-            </div>
+        document.getElementById('app').innerHTML = `
+            <div class="lock-screen"><div class="pin-pad"><h1>🔒 LunaCiclo+</h1><p>Hola ${currentUser}, ingresa tu PIN</p><div class="pin-display">${'•'.repeat(tempPinInput.length)}</div>
+            <div class="pin-buttons" id="pinButtons">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button class="pin-btn" data-num="${n}">${n}</button>`).join('')}<button class="pin-btn" id="pinClearBtn">⌫</button><button class="pin-btn" id="pinEnterBtn">✓</button></div>
+            <button id="logoutOptionBtn">¿Olvidaste tu PIN? Restablecer</button></div></div>
+            <div class="professional-footer"><div class="footer-name">Desarrollado por Dra. Elizabeth Rodríguez Barea</div><div class="copyright">© 2026</div></div>
         `;
-        let tempInput = "";
-        const updateDisplay = () => { 
-            const d = document.querySelector('.pin-display'); 
-            if(d) d.innerText = '•'.repeat(tempInput.length);
-            tempPinInput = tempInput;
-        };
-        document.querySelectorAll('.pin-btn[data-num]').forEach(btn => {
-            btn.addEventListener('click', () => { tempInput += btn.getAttribute('data-num'); updateDisplay(); });
-        });
-        document.getElementById('pinClearBtn')?.addEventListener('click', () => { tempInput = tempInput.slice(0,-1); updateDisplay(); });
-        document.getElementById('pinEnterBtn')?.addEventListener('click', () => { verifyPin(tempInput); tempInput = ""; updateDisplay(); });
-        document.getElementById('logoutOptionBtn')?.addEventListener('click', () => {
-            if(confirm("¿Restablecer PIN? Se desactivará la protección. Podrás configurar uno nuevo.")){
-                disablePin();
-                render();
-            }
-        });
+        let temp="";
+        const upd=()=>{ let d=document.querySelector('.pin-display'); if(d) d.innerText='•'.repeat(temp.length); tempPinInput=temp; };
+        document.querySelectorAll('.pin-btn[data-num]').forEach(b=>b.addEventListener('click',()=>{ temp+=b.getAttribute('data-num'); upd(); }));
+        document.getElementById('pinClearBtn')?.addEventListener('click',()=>{ temp=temp.slice(0,-1); upd(); });
+        document.getElementById('pinEnterBtn')?.addEventListener('click',()=>{ verifyPin(temp); temp=""; upd(); });
+        document.getElementById('logoutOptionBtn')?.addEventListener('click',()=>{ if(confirm("¿Restablecer PIN?")) disablePin(); });
     }
     
     function renderMainApp(){
-        const daysUntil = daysUntilNext();
-        const phase = getCyclePhase();
-        const fertile = getFertileRange();
-        const todaySymp = getTodaySymptoms();
-        const tempsArray = Object.entries(userData.temps).slice(-7);
-        const cycleLengths = getCycleHistoryLengths();
-        const pmsMsg = pmsPrediction();
-        
-        const app = document.getElementById('app');
-        app.innerHTML = `
-            <div class="user-greeting">
-                <h2>🌸 ¡Hola, ${currentUser}! 🌸</h2>
-                <p>Tu ciclo, tu salud, tu bienestar</p>
-            </div>
+        const days=daysUntilNext(), phase=getCyclePhase(), fertile=getFertileRange(), todaySymp=getTodaySymptoms(), tempsArr=Object.entries(userData.temps).slice(-7), cycleLens=getCycleHistoryLengths(), pmsMsg=pmsPrediction();
+        document.getElementById('app').innerHTML = `
+            <div class="user-greeting"><h2>🌸 ¡Hola, ${currentUser}! 🌸</h2></div>
+            <div class="card"><div style="display:flex; gap:10px; flex-wrap:wrap;"><button id="logoutBtn" style="background:#b56576;width:auto;">🔒 Cerrar sesión</button><button id="pinConfigBtn" style="background:#8e6c88;width:auto;">🔐 Configurar PIN</button><button id="changeUserBtn" style="background:#ad6a8f;width:auto;">👤 Cambiar usuario</button></div>
+            <div class="toggle-switch"><span>🤰 Modo "Buscando embarazo"</span><label><input type="checkbox" id="tryingToggle" ${userData.tryingPregnancy ? 'checked' : ''}></label></div>
+            <div class="grid-2"><div><label>📅 Último período</label><input type="date" id="lastPeriodDate" value="${userData.lastPeriod ? userData.lastPeriod.toISOString().split('T')[0] : ''}"></div><div><label>🔄 Ciclo (días)</label><input type="number" id="cycleLen" value="${userData.cycleLen}" min="21" max="45"></div><div><label>🩸 Duración regla</label><input type="number" id="periodLen" value="${userData.periodLen}" min="2" max="10"></div><div><button id="savePeriodBtn">💾 Guardar</button></div></div></div>
+            <div class="tabs"><button class="tab-btn ${activeTab==='resumen'?'active':''}" data-tab="resumen">📊 Dashboard</button><button class="tab-btn ${activeTab==='sintomas'?'active':''}" data-tab="sintomas">📝 Síntomas</button><button class="tab-btn ${activeTab==='temperatura'?'active':''}" data-tab="temperatura">🌡️ Temperatura</button><button class="tab-btn ${activeTab==='calendario'?'active':''}" data-tab="calendario">📆 Calendario</button></div>
+            <div class="tab-content ${activeTab==='resumen'?'active':''}"><div class="card"><div class="grid-2"><div class="info-badge"><div>📆 Próxima regla</div><div class="value">${getNextPeriod()?formatDate(getNextPeriod()):'---'}</div></div><div class="info-badge"><div>⏳ Días</div><div class="value">${days!==null?days:'?'}</div></div><div class="info-badge"><div>🌸 Fértil</div><div class="value" style="font-size:1rem;">${fertile.start&&fertile.end?formatDate(fertile.start)+' - '+formatDate(fertile.end):'---'}</div></div><div class="info-badge"><div>💚 Ovulación</div><div class="value">${getOvulation()?formatDate(getOvulation()):'---'}</div></div></div><div style="background:#ffecf0;border-radius:28px;padding:16px;"><div>🌙 <strong>${phase}</strong></div><div>📈 Días desde última regla: ${daysSinceLast()}</div></div><div class="advice-box">💡 <strong>Consejo:</strong> ${getPhaseAdvice()}</div><div class="advice-box" style="background:#fff0dd;">⚠️ ${pmsMsg}</div></div><div class="card"><h2>📊 Duración de tus ciclos</h2>${cycleLens.map(l=>`<div class="chart-bar" style="width:${Math.min(100,l/45*100)}%;">${l} días</div>`).join('')||'<p>Registra más ciclos</p>'}</div></div>
+            <div class="tab-content ${activeTab==='sintomas'?'active':''}"><div class="card"><h2>📝 Síntomas - ${todayStr()}</h2><div><label>Dolor (0-5)</label><input type="range" id="painRange" min="0" max="5" value="${todaySymp.pain}"> <span id="painVal">${todaySymp.pain}</span></div><div><label>😊 Humor</label><select id="moodSelect"><option ${todaySymp.mood==='feliz'?'selected':''}>feliz</option><option ${todaySymp.mood==='irritable'?'selected':''}>irritable</option><option ${todaySymp.mood==='triste'?'selected':''}>triste</option><option ${todaySymp.mood==='energía'?'selected':''}>energía</option><option ${todaySymp.mood==='cansancio'?'selected':''}>cansancio</option></select></div><div><label>💧 Flujo</label><select id="flowSelect"><option ${todaySymp.flow==='ninguno'?'selected':''}>ninguno</option><option ${todaySymp.flow==='pegajoso'?'selected':''}>pegajoso</option><option ${todaySymp.flow==='clara huevo'?'selected':''}>clara huevo</option><option ${todaySymp.flow==='acuoso'?'selected':''}>acuoso</option></select></div><div><label>😴 Sueño (horas)</label><input type="number" id="sleepInput" value="${todaySymp.sleep}" step="0.5"></div><div><label>📝 Notas</label><textarea id="notesInput" rows="2">${todaySymp.notes||''}</textarea></div><button id="saveSymptomsBtn">💾 Guardar</button></div><div class="card"><h2>📋 Últimos registros</h2>${renderRecentSymptoms()}</div></div>
+            <div class="tab-content ${activeTab==='temperatura'?'active':''}"><div class="card"><h2>🌡️ Temperatura basal</h2><div class="temp-input"><input type="number" id="tempValue" step="0.1" placeholder="36.5"> <button id="addTempBtn">➕ Registrar</button></div><div><strong>Últimos:</strong> ${tempsArr.reverse().map(([d,t])=>`${d.slice(5)}: ${t}°C`).join(' · ')||'Sin registros'}</div><canvas id="tempChart" width="400" height="150" style="max-width:100%; background:#fef0f5; border-radius:24px; margin-top:16px;"></canvas></div></div>
+            <div class="tab-content ${activeTab==='calendario'?'active':''}"><div class="card"><h2>📆 Calendario</h2>${renderCalendar()}</div><div class="card"><h2>📜 Historial</h2><div id="historyList">${userData.periodHistory.slice(-10).reverse().map(p=>`<div>🩸 ${p}</div>`).join('')}</div><button id="clearHistoryBtn">🗑️ Limpiar</button></div></div>
             
-            <div class="card">
-                <div style="display:flex; gap:10px; margin-bottom:15px; flex-wrap:wrap;">
-                    <button id="logoutBtn" style="background:#b56576; width:auto; padding:8px 20px; margin:0;">🔒 Cerrar sesión</button>
-                    <button id="pinConfigBtn" style="background:#8e6c88; width:auto; padding:8px 20px; margin:0;">🔐 Configurar PIN</button>
-                    <button id="changeUserBtn" style="background:#ad6a8f; width:auto; padding:8px 20px; margin:0;">👤 Cambiar usuario</button>
+            <!-- BOTÓN DE DONACIÓN DISCRETO Y MENSAJE DE USO GRATUITO -->
+            <div class="donation-section">
+                <div class="donation-message">
+                    🌸 <strong>Esta aplicación es de uso gratuito, al igual que su comercialización.</strong> 
+                    Si quieres aportar y ser parte del proyecto, puedes donar realizando una transferencia. 
+                    ¡Nos ayudarías a seguir mejorando nuestro sistema!
                 </div>
-                <div class="toggle-switch">
-                    <span>🤰 Modo "Buscando embarazo"</span>
-                    <label><input type="checkbox" id="tryingToggle" ${userData.tryingPregnancy ? 'checked' : ''}></label>
-                </div>
-                <div class="grid-2">
-                    <div><label>📅 Último período</label><input type="date" id="lastPeriodDate" value="${userData.lastPeriod ? userData.lastPeriod.toISOString().split('T')[0] : ''}"></div>
-                    <div><label>🔄 Ciclo (días)</label><input type="number" id="cycleLen" value="${userData.cycleLen}" min="21" max="45"></div>
-                    <div><label>🩸 Duración regla</label><input type="number" id="periodLen" value="${userData.periodLen}" min="2" max="10"></div>
-                    <div><button id="savePeriodBtn">💾 Guardar</button></div>
+                <button id="donateSubtleBtn" class="donate-btn-subtle">🤍 Apoyar el proyecto 🤍</button>
+                <div id="donationCardInfo" class="donation-card-info">
+                    <span style="font-size:1.2rem;">🌸</span>
+                    <p style="margin:5px 0;">Cuenta para donaciones:</p>
+                    <div class="bank-number">9204 1299 7573 6440</div>
+                    <p style="font-size:0.7rem;">Transferencia desde cualquier banco. ¡Gracias por tu apoyo! 💖</p>
+                    <button id="closeDonationInfo" style="background:#d4a0b0; margin-top:6px; padding:6px; font-size:0.7rem;">Cerrar</button>
                 </div>
             </div>
             
-            <div class="tabs">
-                <button class="tab-btn ${activeTab === 'resumen' ? 'active' : ''}" data-tab="resumen">📊 Dashboard</button>
-                <button class="tab-btn ${activeTab === 'sintomas' ? 'active' : ''}" data-tab="sintomas">📝 Síntomas</button>
-                <button class="tab-btn ${activeTab === 'temperatura' ? 'active' : ''}" data-tab="temperatura">🌡️ Temperatura</button>
-                <button class="tab-btn ${activeTab === 'calendario' ? 'active' : ''}" data-tab="calendario">📆 Calendario</button>
-            </div>
-            
-            <div class="tab-content ${activeTab === 'resumen' ? 'active' : ''}">
-                <div class="card">
-                    <div class="grid-2">
-                        <div class="info-badge"><div>📆 Próxima regla</div><div class="value">${getNextPeriod() ? formatDate(getNextPeriod()) : '---'}</div></div>
-                        <div class="info-badge"><div>⏳ Días</div><div class="value">${daysUntil !== null ? daysUntil : '?'}</div></div>
-                        <div class="info-badge"><div>🌸 Fértil</div><div class="value" style="font-size:1rem;">${fertile.start && fertile.end ? formatDate(fertile.start)+' - '+formatDate(fertile.end) : '---'}</div></div>
-                        <div class="info-badge"><div>💚 Ovulación</div><div class="value">${getOvulation() ? formatDate(getOvulation()) : '---'}</div></div>
-                    </div>
-                    <div style="background:#ffecf0; border-radius:28px; padding:16px; margin-top:16px;"><div>🌙 <strong>${phase}</strong></div><div>📈 Días desde última regla: ${daysSinceLast()}</div></div>
-                    <div class="advice-box">💡 <strong>Consejo:</strong> ${getPhaseAdvice()}</div>
-                    <div class="advice-box" style="background:#fff0dd;">⚠️ ${pmsMsg}</div>
-                </div>
-                <div class="card"><h2>📊 Duración de tus ciclos</h2>${cycleLengths.map(l => `<div class="chart-bar" style="width: ${Math.min(100, l/45*100)}%;">${l} días</div>`).join('') || '<p>Registra más ciclos para ver estadísticas</p>'}</div>
-            </div>
-            
-            <div class="tab-content ${activeTab === 'sintomas' ? 'active' : ''}">
-                <div class="card">
-                    <h2>📝 Síntomas - ${todayStr()}</h2>
-                    <div><label>Dolor (0-5)</label><input type="range" id="painRange" min="0" max="5" value="${todaySymp.pain}"> <span id="painVal">${todaySymp.pain}</span></div>
-                    <div><label>😊 Humor</label><select id="moodSelect"><option ${todaySymp.mood==='feliz'?'selected':''}>feliz</option><option ${todaySymp.mood==='irritable'?'selected':''}>irritable</option><option ${todaySymp.mood==='triste'?'selected':''}>triste</option><option ${todaySymp.mood==='energía'?'selected':''}>energía</option><option ${todaySymp.mood==='cansancio'?'selected':''}>cansancio</option></select></div>
-                    <div><label>💧 Flujo</label><select id="flowSelect"><option ${todaySymp.flow==='ninguno'?'selected':''}>ninguno</option><option ${todaySymp.flow==='pegajoso'?'selected':''}>pegajoso</option><option ${todaySymp.flow==='clara huevo'?'selected':''}>clara huevo</option><option ${todaySymp.flow==='acuoso'?'selected':''}>acuoso</option></select></div>
-                    <div><label>😴 Sueño (horas)</label><input type="number" id="sleepInput" value="${todaySymp.sleep}" step="0.5"></div>
-                    <div><label>📝 Notas</label><textarea id="notesInput" rows="2">${todaySymp.notes || ''}</textarea></div>
-                    <button id="saveSymptomsBtn">💾 Guardar</button>
-                </div>
-                <div class="card"><h2>📋 Últimos registros</h2>${renderRecentSymptoms()}</div>
-            </div>
-            
-            <div class="tab-content ${activeTab === 'temperatura' ? 'active' : ''}">
-                <div class="card">
-                    <h2>🌡️ Temperatura basal</h2>
-                    <div class="temp-input"><input type="number" id="tempValue" step="0.1" placeholder="36.5"> <button id="addTempBtn">➕ Registrar</button></div>
-                    <div><strong>Últimos:</strong> ${tempsArray.reverse().map(([d,t])=>`${d.slice(5)}: ${t}°C`).join(' · ') || 'Sin registros'}</div>
-                    <canvas id="tempChart" width="400" height="150" style="max-width:100%; background:#fef0f5; border-radius:24px; margin-top:16px;"></canvas>
-                </div>
-            </div>
-            
-            <div class="tab-content ${activeTab === 'calendario' ? 'active' : ''}">
-                <div class="card"><h2>📆 Calendario</h2>${renderCalendar()}</div>
-                <div class="card"><h2>📜 Historial</h2><div id="historyList">${userData.periodHistory.slice(-10).reverse().map(p=>`<div>🩸 ${p}</div>`).join('')}</div><button id="clearHistoryBtn">🗑️ Limpiar</button></div>
-            </div>
-            
-            <div class="professional-footer">
-                <div class="footer-name">Desarrollado por Dra. Elizabeth Rodríguez Barea</div>
-                <div class="footer-title">Ginecología y Obstetricia | Salud de la Mujer</div>
-                <div class="copyright">© 2026 - Todos los derechos reservados</div>
-                <div class="rights">Queda prohibida la reproducción total o parcial sin autorización expresa.</div>
-                <div style="font-size:0.6rem; margin-top:12px; opacity:0.7;">💡 Información orientativa. Consulta siempre a tu médico especialista.</div>
-            </div>
+            <div class="professional-footer"><div class="footer-name">Desarrollado por Dra. Elizabeth Rodríguez Barea</div><div class="footer-title">Ginecología y Obstetricia | Salud de la Mujer</div><div class="copyright">© 2026 - Todos los derechos reservados. Prohibida la reproducción total o parcial.</div><div style="font-size:0.6rem; margin-top:6px;">💡 Información orientativa. Consulta a tu médico especialista.</div></div>
         `;
-        
-        attachMainEvents();
-        drawTempChart();
+        attachMainEvents(); drawTempChart();
+        const donateBtn=document.getElementById('donateSubtleBtn'), donateCard=document.getElementById('donationCardInfo'), closeBtn=document.getElementById('closeDonationInfo');
+        if(donateBtn) donateBtn.addEventListener('click',()=>{ if(donateCard) donateCard.classList.toggle('show'); });
+        if(closeBtn) closeBtn.addEventListener('click',()=>{ if(donateCard) donateCard.classList.remove('show'); });
     }
     
     function attachMainEvents(){
-        document.getElementById('savePeriodBtn')?.addEventListener('click',()=>{
-            let val = document.getElementById('lastPeriodDate').value;
-            if(val){ let newDate = new Date(val); newDate.setHours(0,0,0,0); userData.lastPeriod = newDate; addPeriodToHistory(userData.lastPeriod); saveUserData(); render(); }
-        });
-        document.getElementById('cycleLen')?.addEventListener('change',(e)=>{ userData.cycleLen = parseInt(e.target.value); if(userData.cycleLen<21) userData.cycleLen=21; if(userData.cycleLen>45) userData.cycleLen=45; saveUserData(); render(); });
-        document.getElementById('periodLen')?.addEventListener('change',(e)=>{ userData.periodLen = parseInt(e.target.value); saveUserData(); render(); });
+        document.getElementById('savePeriodBtn')?.addEventListener('click',()=>{ let v=document.getElementById('lastPeriodDate').value; if(v){ let nd=new Date(v); nd.setHours(0,0,0,0); userData.lastPeriod=nd; addPeriodToHistory(userData.lastPeriod); saveUserData(); render(); } });
+        document.getElementById('cycleLen')?.addEventListener('change',(e)=>{ userData.cycleLen=parseInt(e.target.value); if(userData.cycleLen<21) userData.cycleLen=21; if(userData.cycleLen>45) userData.cycleLen=45; saveUserData(); render(); });
+        document.getElementById('periodLen')?.addEventListener('change',(e)=>{ userData.periodLen=parseInt(e.target.value); saveUserData(); render(); });
         document.getElementById('saveSymptomsBtn')?.addEventListener('click',()=>{ saveSymptomFromUI(); });
-        document.getElementById('painRange')?.addEventListener('input',(e)=>{ document.getElementById('painVal').innerText=e.target.value; });
-        document.getElementById('addTempBtn')?.addEventListener('click',()=>{ let val = document.getElementById('tempValue')?.value; if(val && !isNaN(val)) setTemp(val); else alert("Ingresa temperatura válida"); });
-        document.getElementById('tryingToggle')?.addEventListener('change',(e)=>{ userData.tryingPregnancy = e.target.checked; saveUserData(); render(); });
-        document.getElementById('clearHistoryBtn')?.addEventListener('click',()=>{ if(confirm("Eliminar historial?")){ userData.periodHistory = []; if(userData.lastPeriod) addPeriodToHistory(userData.lastPeriod); saveUserData(); render(); } });
+        document.getElementById('painRange')?.addEventListener('input',(e)=>{ let pv=document.getElementById('painVal'); if(pv) pv.innerText=e.target.value; });
+        document.getElementById('addTempBtn')?.addEventListener('click',()=>{ let v=document.getElementById('tempValue')?.value; if(v && !isNaN(v)) setTemp(v); else alert("Ingresa temperatura"); });
+        document.getElementById('tryingToggle')?.addEventListener('change',(e)=>{ userData.tryingPregnancy=e.target.checked; saveUserData(); render(); });
+        document.getElementById('clearHistoryBtn')?.addEventListener('click',()=>{ if(confirm("Eliminar historial?")){ userData.periodHistory=[]; if(userData.lastPeriod) addPeriodToHistory(userData.lastPeriod); saveUserData(); render(); } });
         document.getElementById('logoutBtn')?.addEventListener('click',()=>{ logout(); });
-        document.getElementById('changeUserBtn')?.addEventListener('click',()=>{ currentUser = null; render(); });
-        document.getElementById('pinConfigBtn')?.addEventListener('click',()=>{
-            let newPin = prompt("Configurar PIN de acceso (3 a 6 dígitos). Deja vacío para desactivar:");
-            if(newPin === null) return;
-            if(newPin === ""){
-                disablePin();
-                alert("Protección por PIN desactivada.");
-            } else if(newPin.length >= 3 && newPin.length <= 6 && /^\d+$/.test(newPin)){
-                enablePin(newPin);
-                alert(`PIN configurado. La pantalla se bloqueará al cerrar sesión.`);
-            } else {
-                alert("El PIN debe tener entre 3 y 6 dígitos numéricos.");
-            }
-            render();
-        });
-        document.querySelectorAll('.tab-btn').forEach(btn => { btn.addEventListener('click', (e) => { const tabId = btn.getAttribute('data-tab'); if(tabId) setActiveTab(tabId); }); });
+        document.getElementById('changeUserBtn')?.addEventListener('click',()=>{ currentUser=null; render(); });
+        document.getElementById('pinConfigBtn')?.addEventListener('click',()=>{ let np=prompt("Configurar PIN (3-6 dígitos). Vacío para desactivar:"); if(np===null) return; if(np==="") disablePin(); else if(np.length>=3 && np.length<=6 && /^\d+$/.test(np)) enablePin(np); else alert("PIN debe ser 3-6 dígitos"); render(); });
+        document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.addEventListener('click',()=>{ let tid=btn.getAttribute('data-tab'); if(tid) setActiveTab(tid); }); });
     }
     
+    function render(){
+        if(!currentUser) renderWelcome();
+        else if(userData.pinEnabled && !isUnlocked) renderPinLock();
+        else renderMainApp();
+    }
     render();
 </script>
 </body>
